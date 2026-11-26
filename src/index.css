@@ -1018,3 +1018,120 @@
     }
   }
 }
+
+/* Retrato do hero: moldura, inclinação e balão "Bem-vindo!" no hover */
+.hero-pill-img {
+  transform-origin: 50% 100%;
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-clay);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 260ms ease-out,
+    transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-hi {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  z-index: 2;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--color-clay-soft);
+  color: var(--color-clay);
+  font: 600 14px/1 var(--font-display);
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-6px, -60%);
+  transition:
+    opacity 260ms ease-out,
+    transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-hi::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  background: var(--color-clay-soft);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-pill:hover .hero-pill-img {
+    transform: rotate(-8deg) translateY(-4px);
+  }
+  .hero-pill:hover .hero-frame {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero-pill:hover .hero-hi {
+    opacity: 1;
+    transform: translate(0, -60%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pill-img,
+  .hero-hi,
+  .hero-frame {
+    transition: none;
+  }
+}
+
+/* Adaptação a dispositivos móveis */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a,
+button {
+  touch-action: manipulation;
+}
+/* Áreas de toque maiores em telas sensíveis ao toque */
+@media (pointer: coarse) {
+  .lang-opt,
+  .ghost-night,
+  .next-link,
+  a.plain,
+  a[href^='mailto:'] {
+    position: relative;
+  }
+  .lang-opt::after,
+  .ghost-night::after,
+  .next-link::after,
+  a.plain::after {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
+  }
+  a[href^='mailto:']::after {
+    content: '';
+    position: absolute;
+    inset: -12px 0;
+  }
+}
+@media (hover: none) {
+  .pcard:hover {
+    translate: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .t-label {
+    font-size: 13px;
+  }
+}
+@media (max-width: 560px) {
+  .hero-l.hero-role {
+    font-size: min(56px, calc((100vw - 40px) / 8.1)) !important;
+    white-space: nowrap;
+  }
+}

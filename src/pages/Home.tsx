@@ -28,18 +28,24 @@ function Hero() {
             <span className="text-[42px] leading-[1.12] font-medium tracking-[-1.05px] text-heading">,</span>
             <span
               aria-hidden="true"
-              className="hero-pill relative ml-[0.16em] inline-block h-14 w-[84px] overflow-hidden rounded-full bg-paper-sunk align-[0.04em]"
+              className="hero-pill relative ml-[0.16em] inline-block h-14 w-[84px] align-[0.04em]"
             >
-              <img
-                src={retrato}
-                alt=""
-                width={1448}
-                height={1086}
-                className="block h-full w-full object-cover [object-position:50%_30%]"
-              />
+              <span className="hero-frame" />
+              <span className="hero-pill-img absolute inset-0 overflow-hidden rounded-full bg-paper-sunk">
+                <img
+                  src={retrato}
+                  alt=""
+                  width={1448}
+                  height={1086}
+                  className="block h-full w-full object-cover [object-position:50%_30%]"
+                />
+              </span>
+              <span className="hero-hi">
+                <T>Bem-vindo!</T>
+              </span>
             </span>
           </span>
-          <span className="hero-l t-hero-name block font-light text-espresso">
+          <span className="hero-l hero-role t-hero-name block font-light text-espresso">
             <RoleTyper />
           </span>
         </h1>
