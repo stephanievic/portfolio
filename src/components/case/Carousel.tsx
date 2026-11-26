@@ -155,8 +155,8 @@ export function Carousel({ label, slides, width, height, fit, background }: Caro
               <span
                 className="block h-2 rounded-full transition-[width,background-color] duration-300"
                 style={{
-                  width: i === index ? 28 : 8,
-                  background: i === index ? 'var(--color-clay)' : '#d6c6c0',
+                  width: i === index ? 32 : 8,
+                  background: i === index ? 'var(--color-clay)' : 'var(--color-line-strong)',
                 }}
               />
             </button>
@@ -167,7 +167,7 @@ export function Carousel({ label, slides, width, height, fit, background }: Caro
             aria-hidden="true"
             className="min-w-12 text-right text-sm leading-5 font-medium text-graphite-muted tabular-nums"
           >
-            {t(`${index + 1} de ${slides.length}`)}
+            {`${index + 1} / ${slides.length}`}
           </span>
           <button
             type="button"

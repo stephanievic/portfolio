@@ -71,7 +71,7 @@ export const projects: ProjectSummary[] = [
     summary:
       'Sistema web que centraliza criação, inscrição, análise e acompanhamento de editais culturais. Cuidei da experiência de proponentes e pareceristas, desde o levantamento de requisitos até o handoff.',
     image: capaOnda,
-    alt: 'Mockup de notebook exibindo o logo do Onda Cultural – Sistema de Gestão.',
+    alt: 'Mockup da tela de visualização de edital do Onda Cultural – Sistema de Gestão, com cabeçalho, banner e informações gerais.',
   },
   {
     slug: 'troca-paginas',

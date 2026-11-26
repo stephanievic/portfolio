@@ -1,4 +1,11 @@
 import hero from '../assets/img/hero-onda.jpg'
+import ui1 from '../assets/img/onda-ui-1.jpg'
+import ui2 from '../assets/img/onda-ui-2.jpg'
+import ui3 from '../assets/img/onda-ui-3.jpg'
+import ui4 from '../assets/img/onda-ui-4.jpg'
+import ui5 from '../assets/img/onda-ui-5.jpg'
+import ui6 from '../assets/img/onda-ui-6.jpg'
+import { ScreenGallery, type GalleryShot } from '../components/case/ScreenGallery'
 import {
   CardBlock,
   CaseHero,
@@ -109,13 +116,49 @@ const decisions = [
   },
 ]
 
-const deliverables = [
-  'Documentação dos requisitos e regras de negócio.',
-  'Fluxos de usuário para os perfis atendidos.',
-  'Wireframes e protótipos de alta fidelidade.',
-  'Componentes e diretrizes do Design System.',
-  'Documentação de comportamentos, mensagens de erro e regras de negócio.',
-  'Especificações de handoff para apoiar a implementação.',
+const shots: GalleryShot[] = [
+  {
+    src: ui1,
+    width: 1920,
+    height: 1051,
+    caption: 'Usuário proponente: Visualizar edital — inscrições abertas',
+    alt: 'Tela de visualização do edital Fundo Municipal de Cultura (FMC), com banner, informações gerais, período de inscrições e botão de inscrição.',
+  },
+  {
+    src: ui2,
+    width: 1920,
+    height: 1024,
+    caption: 'Usuário proponente: Inscrição no edital — revisão e envio',
+    alt: 'Tela de inscrição no edital, na etapa 5 (revisão e envio), com o resumo das seções preenchidas e a lista de etapas da inscrição.',
+  },
+  {
+    src: ui3,
+    width: 1920,
+    height: 1019,
+    caption: 'Usuário proponente: Minhas propostas',
+    alt: 'Tela Minhas Propostas, com busca, filtros e lista de propostas enviadas com seus status.',
+  },
+  {
+    src: ui4,
+    width: 1920,
+    height: 1019,
+    caption: 'Usuário proponente: Visualizar proposta',
+    alt: 'Tela de visualização de uma proposta enviada, com banner, dados do proponente e abas de informações gerais, recursos e pendências.',
+  },
+  {
+    src: ui5,
+    width: 1920,
+    height: 1019,
+    caption: 'Usuário proponente: Visualização da meta de execução',
+    alt: 'Tela de visualização de uma meta de execução da proposta, com descrição, progresso atual em barra e registros de progresso da meta.',
+  },
+  {
+    src: ui6,
+    width: 1920,
+    height: 1042,
+    caption: 'Usuário parecerista: Propostas atribuídas',
+    alt: 'Tela do usuário parecerista com a lista de propostas atribuídas de um edital, com número de inscrição, nome da proposta, proponente, data de envio, status da análise e ação para visualizar.',
+  },
 ]
 
 export default function OndaCultural() {
@@ -140,7 +183,7 @@ export default function OndaCultural() {
             },
           ]}
           image={hero}
-          alt="Mockup de notebook exibindo o logo do Onda Cultural – Sistema de Gestão."
+          alt="Mockup da tela de visualização de edital do Onda Cultural – Sistema de Gestão, com cabeçalho, banner e informações gerais."
         />
 
         <CaseSection id="s-visao" title="Visão geral">
@@ -298,33 +341,44 @@ export default function OndaCultural() {
           </P>
         </CaseSection>
 
-        <CaseSection id="s-entregaveis" num="05" title="Entregáveis e documentação">
-          <P>
-            <T>
-              Além das interfaces, uma parte importante do trabalho foi organizar a solução para que pudesse ser
-              compreendida e implementada pela equipe de desenvolvimento.
-            </T>
-          </P>
-          <ul className="reveal m-0 mt-2 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3 p-0">
-            {deliverables.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 rounded-card border border-card-line bg-card px-5 py-4"
-              >
-                <span aria-hidden="true" className="flex-none font-bold text-clay">
-                  ✓
-                </span>
-                <span className="t-body-s text-graphite">
-                  <T>{item}</T>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <CaseSection
+          id="s-entregaveis"
+          num="05"
+          title="A solução entregue"
+          wide={
+            <div className="mt-10">
+              <ScreenGallery label="Interfaces selecionadas do Onda Cultural" shots={shots} />
+            </div>
+          }
+        >
+          <div className="flex max-w-[66ch] flex-col gap-7 text-graphite">
+            <p className="m-0">
+              <T>
+                A solução resultou em uma plataforma que integra diferentes jornadas e necessidades, contemplando
+                quatro perfis de usuários: Administrador, Proponente, Parecerista e Leitor.
+              </T>
+            </p>
+            <p className="m-0">
+              <T>
+                O sistema reúne funcionalidades de gerenciamento de usuários, publicação e acompanhamento de editais,
+                envio e avaliação de propostas e acompanhamento de sua execução.
+              </T>
+            </p>
+            <p className="m-0">
+              <T>
+                Além das interfaces, a entrega também envolveu documentações, especificações funcionais e definição de
+                comportamentos e mensagens do sistema.
+              </T>
+            </p>
+          </div>
           <p className="m-0 max-w-[66ch] text-sm leading-[22px] text-graphite-muted">
             <strong className="font-semibold">
               <T>Nota:</T>
             </strong>{' '}
-            <T>as interfaces desenvolvidas não serão exibidas devido a questões de confidencialidade e autorização.</T>
+            <T>
+              o conjunto completo das interfaces não será exibido devido a questões de autorização. Abaixo, uma seleção
+              com algumas das telas desenhadas por mim.
+            </T>
           </p>
         </CaseSection>
 

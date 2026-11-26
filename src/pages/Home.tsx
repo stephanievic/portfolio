@@ -4,6 +4,7 @@ import { Contact } from '../components/layout/Contact'
 import { HeroGlow, PageGlow } from '../components/ui/Glow'
 import { ExternalLink } from '../components/ui/Links'
 import { Marquee } from '../components/ui/Marquee'
+import { RoleTyper } from '../components/ui/RoleTyper'
 import { approach, areas, links, projects, tools } from '../content/site'
 import { T, useLang, usePageTitle } from '../i18n'
 
@@ -16,7 +17,7 @@ function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f9f4f3_0%,#f7efed_55%,#f9f4f3_100%)] pt-[clamp(128px,12vw,176px)] pb-[clamp(72px,8.3vw,120px)]"
     >
-      <HeroGlow opacity={0.5} />
+      <HeroGlow opacity={0.75} />
       <div className={section}>
         <h1 id="hero-title" className="m-0 font-semibold text-heading">
           <span className="mb-4 block text-[clamp(22px,2.1vw,30px)] leading-[1.2] font-light tracking-[-0.01em] text-graphite-muted">
@@ -38,7 +39,9 @@ function Hero() {
               />
             </span>
           </span>
-          <span className="hero-l t-hero-name block font-light text-espresso">Product designer</span>
+          <span className="hero-l t-hero-name block font-light text-espresso">
+            <RoleTyper />
+          </span>
         </h1>
 
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-10">

@@ -978,3 +978,43 @@
     border-radius: 12px;
   }
 }
+
+/* Cargo digitado no hero */
+@keyframes role-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@layer components {
+  .role-caret {
+    display: inline-block;
+    width: 0.05em;
+    height: 0.78em;
+    margin-left: 0.05em;
+    vertical-align: -0.04em;
+    background: var(--color-clay);
+    animation: role-blink 1s steps(1) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .role-caret {
+      animation: none;
+      opacity: 0;
+    }
+  }
+  /* Galeria de interfaces do Onda Cultural: tela inteira com rolagem horizontal no celular */
+  @media (max-width: 860px) {
+    .onda-media {
+      overflow-x: auto;
+      border-radius: 16px;
+      scrollbar-width: thin;
+    }
+    .onda-media img {
+      min-width: 720px;
+    }
+  }
+}
