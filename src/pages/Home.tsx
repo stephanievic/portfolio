@@ -15,7 +15,7 @@ function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f9f4f3_0%,#f7efed_55%,#f9f4f3_100%)] pt-[clamp(128px,12vw,176px)] pb-[clamp(72px,8.3vw,120px)]"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f9f4f3_0%,#f7efed_55%,#f9f4f3_100%)] pt-[clamp(128px,12vw,176px)] pb-[clamp(72px,8.3vw,120px)] min-[1025px]:pt-[clamp(112px,9vw,132px)] min-[1025px]:pb-[clamp(64px,6.7vw,96px)]"
     >
       <HeroGlow opacity={0.75} />
       <div className={section}>
