@@ -316,7 +316,7 @@ export default function Home() {
   usePageTitle('Stephanie — Product designer')
   return (
     <>
-      <PageGlow />
+      <PageGlow opacity={0.7} />
       <div className="relative z-[1]">
         <Hero />
         <Marquee items={areas} label="Áreas de atuação" className="bg-band" />

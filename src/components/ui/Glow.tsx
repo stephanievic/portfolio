@@ -2,9 +2,9 @@
 
 const blob = 'absolute aspect-square rounded-full'
 
-export function PageGlow({ className = '' }: { className?: string }) {
+export function PageGlow({ className = '', opacity = 0.6 }: { className?: string; opacity?: number }) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-60 ${className}`}>
+    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`} style={{ opacity }}>
       <div
         className={blob}
         style={{

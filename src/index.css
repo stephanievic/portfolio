@@ -908,14 +908,6 @@
     transform: none;
   }
 }
-@keyframes rv-parallax {
-  from {
-    transform: translateY(-6%) scale(1.14);
-  }
-  to {
-    transform: translateY(6%) scale(1.14);
-  }
-}
 @supports (animation-timeline: view()) {
   .reveal {
     animation: rv-up cubic-bezier(0.16, 0.84, 0.3, 1) both;
@@ -954,12 +946,6 @@
     animation-timeline: view();
     animation-range: entry 0% entry 60%;
   }
-  .pcard > img {
-    animation: rv-parallax linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-    will-change: transform;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -968,8 +954,7 @@
     transform: none !important;
     filter: none !important;
   }
-  main p,
-  .pcard > img {
+  main p {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
