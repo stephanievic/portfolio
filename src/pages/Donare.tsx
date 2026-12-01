@@ -401,13 +401,6 @@ export default function Donare() {
               ))}
             </ul>
           </div>
-          <P className="mt-2">
-            <T>
-              A proposta combina descoberta, informação e realização da doação em uma mesma experiência, respondendo às
-              necessidades identificadas durante a pesquisa. A relação acima representa a lógica pretendida para a
-              solução; a eficácia de cada decisão ainda precisa ser avaliada com usuários.
-            </T>
-          </P>
         </CaseSection>
 
         <CaseSection id="s-estrutura" num="04" title="Estrutura da experiência">

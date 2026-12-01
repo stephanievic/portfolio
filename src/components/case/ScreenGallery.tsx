@@ -24,7 +24,7 @@ export function ScreenGallery({ label, shots }: { label: string; shots: GalleryS
 
   return (
     <div
-      className="pb-14"
+      className="sol-carousel pb-14"
       role="group"
       aria-roledescription="carrossel"
       aria-label={t(label)}

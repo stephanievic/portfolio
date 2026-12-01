@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import retrato from '../assets/img/retrato.jpg'
 import { Contact } from '../components/layout/Contact'
 import { HeroGlow, PageGlow } from '../components/ui/Glow'
@@ -158,54 +158,80 @@ function Projects() {
 function About() {
   const { t } = useLang()
   return (
-    <section id="sobre" aria-labelledby="sobre-title">
-      <div className={section}>
-        <div className={`flex flex-wrap gap-x-6 gap-y-6 border-t border-line ${sectionPad}`}>
-          <div className="about-wrap flex min-w-0 flex-[1_1_560px] flex-wrap items-start gap-x-12 gap-y-8">
+    <section id="sobre" aria-labelledby="sobre-title" className="relative overflow-x-clip">
+      <div className={`${section} relative z-[1]`}>
+        <div className={`flex flex-wrap gap-x-6 gap-y-6 ${sectionPad}`}>
+          <div className="about-wrap flex min-w-0 flex-[1_1_560px] flex-wrap items-center gap-x-12 gap-y-8">
             <figure className="about-fig reveal relative m-0 h-[540px] w-[608px] min-w-60 flex-[0_1_480px]">
+              <svg
+                className="about-burst"
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 100 100"
+                width="96"
+                height="96"
+              >
+                <polygon
+                  points="50.0,0.0 58.5,13.0 71.7,5.0 73.7,20.3 89.1,18.8 84.2,33.5 98.7,38.9 88.0,50.0 98.7,61.1 84.2,66.5 89.1,81.2 73.7,79.7 71.7,95.0 58.5,87.0 50.0,100.0 41.5,87.0 28.3,95.0 26.3,79.7 10.9,81.2 15.8,66.5 1.3,61.1 12.0,50.0 1.3,38.9 15.8,33.5 10.9,18.8 26.3,20.3 28.3,5.0 41.5,13.0"
+                  fill="#e3a891"
+                />
+                <g stroke="#53271a" strokeWidth="4.5" strokeLinecap="round">
+                  <line x1="50" y1="30" x2="50" y2="70" />
+                  <line x1="32.7" y1="40" x2="67.3" y2="60" />
+                  <line x1="32.7" y1="60" x2="67.3" y2="40" />
+                </g>
+              </svg>
               <img
-                className="about-img block h-[540px] w-full rounded-card bg-paper-sunk object-cover [object-position:48%_30%]"
+                className="about-img block h-[540px] w-full rounded-[26px] border-4 border-clay-light bg-paper-sunk object-cover shadow-[0_14px_32px_rgba(83,39,26,0.14)] [object-position:48%_30%]"
                 src={retrato}
                 alt={t('Retrato da Stephanie sorrindo, de óculos e camiseta marrom.')}
                 width={1448}
                 height={1086}
                 loading="lazy"
               />
-              <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-heading/10 bg-paper/90 py-2 pr-4 pl-3 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-[0_2px_8px_rgba(83,39,26,0.08)] backdrop-blur-sm">
+              <svg
+                className="about-spark"
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 100 100"
+                width="56"
+                height="56"
+              >
+                <path
+                  d="M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z"
+                  fill="#744233"
+                />
+              </svg>
+              <figcaption className="open-badge absolute bottom-10 -left-3.5 z-[2] inline-flex -rotate-5 items-center gap-2 rounded-full border-2 border-clay-light bg-paper py-2 pr-4 pl-3 text-sm leading-5 font-medium whitespace-nowrap text-heading shadow-[0_6px_16px_rgba(83,39,26,0.14)]">
                 <span aria-hidden="true" className="open-dot relative h-2 w-2 flex-none rounded-full bg-clay-light" />
                 <T>Disponível para novas oportunidades</T>
               </figcaption>
             </figure>
 
             <div className="about-text flex min-w-0 flex-[1_1_320px] flex-col gap-6">
-              <h2 id="sobre-title" className="reveal t-title-1 m-0 font-bold text-heading">
+              <h2 id="sobre-title" className="about-title reveal t-title-1 relative m-0 font-bold text-heading">
                 <T>Sobre mim</T>
               </h2>
-              <p className="m-0 max-w-[66ch] text-clay">
+              <p className="m-0 max-w-[66ch] text-[clamp(17px,1.5vw,20px)] leading-[1.5] font-medium text-clay">
                 <T>
-                  UX/UI & Product Designer com experiência na criação de interfaces e no desenvolvimento de soluções
-                  para produtos digitais.
+                  Sou UX/UI Designer e trabalho no desenvolvimento e aprimoramento de interfaces para produtos digitais.
+                  Gosto de entender o contexto, identificar problemas e encontrar maneiras de tornar as experiências mais
+                  simples e funcionais.
                 </T>
               </p>
               <div className="max-w-[66ch] text-graphite-muted">
                 <p className="m-0">
                   <T>
-                    Meu trabalho envolve compreender necessidades, encontrar oportunidades e estruturar experiências
-                    claras e funcionais.
+                    Ao longo do processo, busco considerar tanto as necessidades dos usuários quanto os objetivos do
+                    negócio e os requisitos técnicos, participando desde a organização das informações e estruturação
+                    dos fluxos até a prototipação das interfaces.
                   </T>
                 </p>
                 <p className="mx-0 mt-7 mb-0">
                   <T>
                     Minha trajetória começou na área de tecnologia, durante a graduação em Análise e Desenvolvimento de
-                    Sistemas, e se consolidou com a experiência em suporte técnico. Esse percurso ampliou minha visão
-                    sobre os sistemas e a relação das pessoas com a tecnologia, despertando meu interesse por UX/UI
-                    Design.
-                  </T>
-                </p>
-                <p className="mx-0 mt-7 mb-0">
-                  <T>
-                    Atualmente, busco aprofundar meus conhecimentos em pesquisa, descoberta de produto e acessibilidade,
-                    conectando as necessidades das pessoas aos objetivos do negócio.
+                    Sistemas, e essa experiência contribuiu para ampliar minha visão sobre sistemas e a forma como as
+                    pessoas interagem com eles.
                   </T>
                 </p>
               </div>
@@ -256,11 +282,8 @@ function Approach() {
                     <strong className="font-semibold text-heading">
                       <T>Cada projeto é único.</T>
                     </strong>{' '}
-                    <T>
-                      Prezo por um processo de design flexível, que se adapta ao contexto, aos objetivos e às
-                      necessidades de cada projeto.
-                    </T>
                   </span>
+                  <T>por isso adapto meu processo às necessidades, aos objetivos e às possibilidades de cada contexto.</T>
                 </p>
               </div>
             </div>
@@ -298,7 +321,10 @@ export default function Home() {
         <Hero />
         <Marquee items={areas} label="Áreas de atuação" className="bg-band" />
         <Projects />
-        <Marquee items={tools} label="Ferramentas e habilidades" className="bg-espresso" />
+        <div className="areas-x">
+          <Marquee items={tools} label="Ferramentas e habilidades" decorative />
+          <Marquee items={tools} label="Ferramentas e habilidades" className="bg-espresso" />
+        </div>
         <About />
         <Approach />
         <Contact />
@@ -306,3 +332,4 @@ export default function Home() {
     </>
   )
 }
+

@@ -57,7 +57,7 @@ export function Carousel({ label, slides, width, height, fit, background }: Caro
   return (
     <div
       ref={rootRef}
-      className="mt-10"
+      className="sol-carousel mt-10"
       role="group"
       aria-roledescription="carrossel"
       aria-label={t(label)}

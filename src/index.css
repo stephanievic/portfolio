@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+﻿@import 'tailwindcss';
 @import '@fontsource-variable/nunito';
 @import '@fontsource-variable/inter';
 
@@ -829,11 +829,24 @@
 }
 
 /* Animações de entrada guiadas pelo scroll */
-@keyframes reveal-up {
+.reveal {
+  --dy: 84px;
+  --dx: 72px;
+  --rot: 1.6deg;
+  --sx: -1;
+}
+@media (max-width: 640px) {
+  .reveal {
+    --dy: 48px;
+    --dx: 26px;
+    --rot: 1deg;
+  }
+}
+@keyframes rv-up {
   from {
     opacity: 0;
-    transform: translateY(120px) scale(0.92);
-    filter: blur(12px);
+    transform: translateY(var(--dy)) scale(0.95);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
@@ -841,11 +854,11 @@
     filter: blur(0);
   }
 }
-@keyframes reveal-left {
+@keyframes rv-side {
   from {
     opacity: 0;
-    transform: translateX(-140px);
-    filter: blur(12px);
+    transform: translateX(calc(var(--dx) * var(--sx))) scale(0.96);
+    filter: blur(8px);
   }
   to {
     opacity: 1;
@@ -853,69 +866,99 @@
     filter: blur(0);
   }
 }
-@keyframes reveal-zoom {
+@keyframes rv-zoom {
   from {
     opacity: 0;
-    transform: translateY(96px) scale(0.84);
+    transform: translateY(var(--dy)) scale(0.9) rotate(calc(var(--rot) * var(--sx)));
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+@keyframes rv-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(-12% 100% -24% -4%);
+    transform: translateX(calc(var(--dx) * -0.4));
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-12% -4% -24% -4%);
+    transform: none;
+  }
+}
+@keyframes rv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--dy) * 0.5));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rv-text {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rv-parallax {
+  from {
+    transform: translateY(-6%) scale(1.14);
+  }
+  to {
+    transform: translateY(6%) scale(1.14);
   }
 }
 @supports (animation-timeline: view()) {
   .reveal {
-    animation: reveal-up cubic-bezier(0.16, 0.84, 0.3, 1) both;
+    animation: rv-up cubic-bezier(0.16, 0.84, 0.3, 1) both;
     animation-timeline: view();
     animation-range: entry 0% entry 85%;
   }
   h2.reveal {
-    animation-name: reveal-left;
+    animation-name: rv-wipe;
   }
   figure.reveal,
   img.reveal,
-  .pcard.reveal,
-  section.reveal {
-    animation-name: reveal-zoom;
-    animation-range: entry 0% entry 70%;
+  .pcard.reveal {
+    animation-name: rv-zoom;
+    animation-range: entry 0% entry 75%;
   }
-  li.reveal:nth-child(2) {
-    animation-range: entry 8% entry 93%;
+  .pcard.reveal:nth-child(even) {
+    --sx: 1;
   }
-  li.reveal:nth-child(3) {
-    animation-range: entry 16% entry 100%;
+  li.reveal,
+  .map-row.reveal,
+  .proc-row.reveal {
+    animation-name: rv-side;
   }
-  li.reveal:nth-child(4) {
-    animation-range: entry 24% entry 100%;
+  li.reveal:nth-child(even),
+  .map-row.reveal:nth-child(even),
+  .proc-row.reveal:nth-child(even) {
+    --sx: 1;
   }
-  li.reveal:nth-child(n + 5) {
-    animation-range: entry 30% entry 100%;
+  section.reveal,
+  .night.reveal {
+    animation-name: rv-rise;
   }
-}
-@media (max-width: 640px) {
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(72px) scale(0.95);
-      filter: blur(8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: blur(0);
-    }
+  /* Parágrafos soltos também entram com um leve deslize */
+  main p:not(.reveal p):not(.sol-carousel p):not(.sol-hint) {
+    animation: rv-text cubic-bezier(0.16, 0.84, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
   }
-  @keyframes reveal-left {
-    from {
-      opacity: 0;
-      transform: translateX(-56px);
-      filter: blur(8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: blur(0);
-    }
+  .pcard > img {
+    animation: rv-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+    will-change: transform;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -924,6 +967,12 @@
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+  }
+  main p,
+  .pcard > img {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -1133,5 +1182,119 @@ button {
   .hero-l.hero-role {
     font-size: min(56px, calc((100vw - 40px) / 8.1)) !important;
     white-space: nowrap;
+  }
+}
+
+
+/* Faixa de ferramentas: duas faixas cruzadas, uma clara e uma escura */
+.areas-x {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(36px, 4.2vw, 64px);
+}
+.areas-x > .marquee {
+  position: relative;
+  z-index: 1;
+  margin-inline: -4%;
+  transform: rotate(1.6deg);
+}
+.areas-light {
+  position: absolute;
+  z-index: 0;
+  left: -4%;
+  right: -4%;
+  top: 50%;
+  padding-block: 24px;
+  overflow: hidden;
+  background: var(--color-clay-soft);
+  border-block: 1px solid var(--color-clay-light);
+  transform: translateY(-50%) rotate(-1.6deg);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, #000 4%, #000 96%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, #000 4%, #000 96%, rgba(0, 0, 0, 0.55) 100%);
+}
+.marquee-track-rev {
+  animation-direction: reverse;
+}
+@media (max-width: 600px) {
+  .areas-x > .marquee {
+    transform: rotate(1.3deg);
+  }
+  .areas-light {
+    transform: translateY(-50%) rotate(-1.3deg);
+  }
+}
+
+/* Sobre: retrato inclinado com moldura, estrela e selo */
+.about-burst {
+  position: absolute;
+  z-index: 2;
+  left: -20px;
+  top: -20px;
+  width: 76px;
+  height: 76px;
+  transform: rotate(-12deg);
+}
+.about-spark {
+  position: absolute;
+  z-index: 2;
+  right: -16px;
+  bottom: -16px;
+  width: 56px;
+  height: 56px;
+}
+.about-img {
+  transform: rotate(-1.6deg);
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-fig:hover .about-img {
+    transform: rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-img {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .about-burst {
+    left: -10px;
+    top: -14px;
+    width: 58px;
+    height: 58px;
+  }
+  .about-spark {
+    right: -8px;
+    bottom: -12px;
+    width: 44px;
+    height: 44px;
+  }
+  .open-badge {
+    left: -8px !important;
+  }
+}
+
+/* Card de projeto inteiro clicável: o botão estica a área de clique */
+.pcard {
+  cursor: pointer;
+}
+.pcard .btn-sec::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.pcard:hover .btn-sec {
+  border-color: var(--color-clay);
+  color: var(--color-clay);
+}
+.pcard:has(.btn-sec:focus-visible) {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-pill,
+  .hero-pill * {
+    cursor: pointer;
   }
 }

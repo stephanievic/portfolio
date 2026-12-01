@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-const WORDS = ['Product Designer', 'UX/UI Designer']
+const WORDS = ['UX/UI Designer', 'Product Designer']
+const ROLE_FOR_READERS = 'Product Designer'
 
 /** Cargo digitado e apagado em loop. Leitores de tela recebem só "Product Designer". */
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -46,7 +47,7 @@ export function RoleTyper() {
 
   return (
     <>
-      <span className="sr-only">{WORDS[0]}</span>
+      <span className="sr-only">{ROLE_FOR_READERS}</span>
       <span aria-hidden="true">{text}</span>
       <span aria-hidden="true" className="role-caret" />
     </>
