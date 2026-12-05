@@ -105,7 +105,7 @@ O bloco de contato usa `--espresso` com dois radiais suaves (`clay-light` a 14% 
 4. **Como eu trabalho** (`#abordagem`): 01 Entender, 02 Definir, 03 Explorar, 04 Projetar, 05 Validar e evoluir.
 5. **Vamos conversar?** (`#contato`) e rodapé.
 
-Os textos exatos dos projetos e dos estudos de caso estão nos arquivos do design (`project/Main.dc.html`, `Case.dc.html`, `Onda.dc.html`, `Troca.dc.html`). Copie de lá; não parafraseie nem invente números. Dados do Donare (45 participantes, 21 respostas abertas, 9 perguntas, 40,8%, 64,9%, 48,6%) e do Troca Páginas (5 meses) são do conteúdo original.
+Os textos exatos dos projetos e dos estudos de caso estão nos arquivos do design (`project/Main.dc.html`, `Case.dc.html`, `Onda.dc.html`, `Troca.dc.html`). Copie de lá; não parafraseie nem invente números. Dados do Donare (45 participantes, 21 respostas abertas, 9 perguntas, 41%, 65%, 49%) e do Troca Páginas (5 meses) são do conteúdo original.
 
 ### Links e contato
 

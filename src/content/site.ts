@@ -56,7 +56,7 @@ export const projects: ProjectSummary[] = [
     path: '/donare',
     name: 'Donare',
     title: 'tornando o processo de doação mais simples e transparente',
-    tags: ['UX/UI DESIGN', 'PRODUCT DISCOVERY', 'B2B'],
+    tags: ['UX/UI DESIGN', 'PRODUCT DISCOVERY'],
     summary:
       'Aplicativo que conecta doadores a instituições sociais. A partir de pesquisas e um processo centrado no usuário, desenhei uma forma de encontrar instituições confiáveis, doar e acompanhar as atividades das instituições.',
     image: capaDonare,

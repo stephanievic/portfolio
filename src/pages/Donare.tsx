@@ -142,14 +142,14 @@ const findings = [
     body: (
       <>
         <b>
-          <T>40,8%</T>
+          <T>41%</T>
         </b>{' '}
         <T>dos participantes relataram</T>{' '}
         <b>
           <T>não saber para quem ou onde doar</T>
         </b>
         <T>
-          . Além disso, 64,9% indicaram encontrar instituições unicamente por recomendações de amigos e redes sociais.
+          . Além disso, 65% indicaram encontrar instituições unicamente por recomendações de amigos e redes sociais.
         </T>
       </>
     ),
@@ -159,7 +159,7 @@ const findings = [
     body: (
       <>
         <b>
-          <T>48,6%</T>
+          <T>49%</T>
         </b>{' '}
         <T>relataram</T>{' '}
         <b>
@@ -216,7 +216,7 @@ export default function Donare() {
           lead="Como uma pesquisa com potenciais doadores orientou a proposta de uma experiência digital para facilitar a descoberta de instituições e apoiar decisões de doação mais informadas."
           meta={[
             { label: 'Tipo de projeto', value: <><T>Estudo de caso conceitual</T> · 2026</> },
-            { label: 'PRODUTO', value: <T>Aplicativo mobile - B2B</T> },
+            { label: 'PRODUTO', value: <T>Aplicativo mobile</T> },
             { label: 'Atuação', value: <T>Discovery, UX Design e UI Design</T> },
             { label: 'Ferramentas', value: <T>Figma, Miro, Google Forms e Notion</T> },
           ]}
@@ -294,10 +294,10 @@ export default function Donare() {
           </ol>
 
           <H3>
-            <T>O que os dados indicaram?</T>
+            <T>Síntese dos achados</T>
           </H3>
           <P>
-            <T>Os achados sugeriram duas necessidades centrais:</T>{' '}
+            <T>Os dados sugeriram duas necessidades centrais:</T>{' '}
             <Strong>
               <T>facilitar a descoberta de oportunidades de doação</T>
             </Strong>{' '}
